@@ -8,6 +8,17 @@ import pygame
 import serial
 import serial.tools.list_ports
 
+from pypresence import Presence
+import time
+
+
+# DISCORD ACTIVITY
+
+CLIENT_ID = "АЙДИ" # Вставьте скопированный ID сюда
+
+RPC = Presence(CLIENT_ID)
+RPC.connect()
+
 # =========================================================================
 # 1. ИНИЦИАЛИЗАЦИЯ
 # =========================================================================
@@ -19,7 +30,7 @@ screen = pygame.display.set_mode((SCR_W, SCR_H))
 pygame.display.set_caption("Robot Emulator MODIFICATED")
 
 try:
-    icon = pygame.image.load("icon_new.png")
+    icon = pygame.image.load("logo.jpeg")
     pygame.display.set_icon(icon)
 except Exception:
     pass
@@ -150,8 +161,14 @@ class MeshFactory:
             (-hx, -hy, -hz), (hx, -hy, -hz), (hx, hy, -hz), (-hx, hy, -hz),
             (-hx, -hy, hz), (hx, -hy, hz), (hx, hy, hz), (-hx, hy, hz),
         ]
-        faces = [(0, 1, 2, 3), (5, 4, 7, 6), (4, 0, 3, 7),
-                 (1, 5, 6, 2), (4, 5, 1, 0), (3, 2, 6, 7)]
+        faces = [
+            (0, 3, 2, 1),
+            (4, 5, 6, 7),
+            (0, 4, 7, 3),
+            (1, 2, 6, 5),
+            (0, 1, 5, 4),
+            (3, 7, 6, 2),
+        ]
         return Mesh3D(verts, faces, material).transformed(cx, cy, cz, yaw_deg)
 
     @staticmethod
@@ -162,91 +179,136 @@ class MeshFactory:
             ang = 2.0 * math.pi * i / segments
             ca, sa = math.cos(ang) * radius, math.sin(ang) * radius
             if axis == "y":
-                verts.append((ca, -hh, sa)); verts.append((ca, hh, sa))
+                verts.append((ca, -hh, sa))
+                verts.append((ca, hh, sa))
             else:
-                verts.append((ca, sa, -hh)); verts.append((ca, sa, hh))
-        faces.append(tuple(i * 2 for i in range(segments)))
-        faces.append(tuple(i * 2 + 1 for i in reversed(range(segments))))
-        for i in range(segments):
-            ni = (i + 1) % segments
-            faces.append((i * 2, ni * 2, ni * 2 + 1, i * 2 + 1))
+                verts.append((ca, sa, -hh))
+                verts.append((ca, sa, hh))
+
+        if axis == "y":
+            faces.append(tuple(i * 2 for i in range(segments)))
+            faces.append(tuple(i * 2 + 1 for i in reversed(range(segments))))
+            for i in range(segments):
+                ni = (i + 1) % segments
+                faces.append((i * 2, i * 2 + 1, ni * 2 + 1, ni * 2))
+        else:
+            faces.append(tuple(i * 2 for i in reversed(range(segments))))
+            faces.append(tuple(i * 2 + 1 for i in range(segments)))
+            for i in range(segments):
+                ni = (i + 1) % segments
+                faces.append((i * 2, ni * 2, ni * 2 + 1, i * 2 + 1))
+
         return Mesh3D(verts, faces, material).transformed(cx, cy, cz, yaw_deg)
 
     @staticmethod
     def build_mecanum_meshes(r_cfg):
-        """Сборка 3D-мешей: шасси + 4 Mecanum-колеса с роликами под 45°."""
+        """Сборка 3D-мешей без пересечения и пропадания граней."""
         meshes = []
         sh = r_cfg.get("shape", "rect")
-        if sh == "circle":
-            meshes.append(MeshFactory.create_cylinder(0, 0, 0, 62, 10, 20, MATERIALS["chassis"], axis="y"))
-        elif sh == "rect":
-            meshes.append(MeshFactory.create_box(0, 0, 0, 146, 10, 92, MATERIALS["chassis"]))
-        else:
-            meshes.append(MeshFactory.create_box(0, 0, 0, 112, 10, 112, MATERIALS["chassis"]))
-        meshes.append(MeshFactory.create_box(-15, -13, 0, 38, 8, 28, MATERIALS["metal"]))
-        meshes.append(MeshFactory.create_box(42, -10, 0, 14, 8, 26, MATERIALS["beacon"]))
 
+        # 1. Основная рама (разбита на секции для точной сортировки глубины)
+        if sh == "circle":
+            meshes.append(MeshFactory.create_cylinder(0, 0, 0, 62, 10, 24, MATERIALS["chassis"], axis="y"))
+        else:
+            w = 146.0 if sh == "rect" else 108.0
+            d = 84.0 if sh == "rect" else 108.0
+            qw, qd = w * 0.5, d * 0.5
+            for sx in (-1, 1):
+                for sz in (-1, 1):
+                    meshes.append(MeshFactory.create_box(sx * qw * 0.5, 0, sz * qd * 0.5, qw, 10, qd, MATERIALS["chassis"]))
+
+        # 2. Верхние модули (строго выше шасси)
+        meshes.append(MeshFactory.create_box(-12, -10, 0, 36, 10, 28, MATERIALS["metal"]))
+        meshes.append(MeshFactory.create_box(42, -9, 0, 12, 8, 24, MATERIALS["beacon"]))
+
+        # 3. Моторы и Mecanum-колёса
         for m in r_cfg.get("motors", []):
             mx, mz = m["x"], m["y"]
             ang = m.get("angle", 0)
-            # Ступица
-            meshes.append(MeshFactory.create_box(mx, 8, mz, 36, 18, 18, MATERIALS["brass"], ang))
-            # Само колесо (цилиндр)
-            meshes.append(MeshFactory.create_cylinder(mx, 8, mz, 24, 14, 16, MATERIALS["steel"], axis="z", yaw_deg=ang))
-            # Ролики под 45° (знак диагонали зависит от квадранта)
+            rad_a = math.radians(ang)
+
+            side_sign = -1.0 if mz < 0 else 1.0
+            axis_x = -math.sin(rad_a) * side_sign
+            axis_z = math.cos(rad_a) * side_sign
+
+            # Латунный мотор
+            motor_x = mx - axis_x * 11.0
+            motor_z = mz - axis_z * 11.0
+            meshes.append(MeshFactory.create_box(motor_x, 8, motor_z, 26, 14, 16, MATERIALS["brass"], ang))
+
+            # Стальной вал
+            shaft_x = mx + axis_x * 2.0
+            shaft_z = mz + axis_z * 2.0
+            meshes.append(MeshFactory.create_cylinder(shaft_x, 8, shaft_z, 4, 14, 12, MATERIALS["steel"], axis="z", yaw_deg=ang))
+
+            # Ступица колеса
+            wheel_x = mx + axis_x * 12.0
+            wheel_z = mz + axis_z * 12.0
+            meshes.append(MeshFactory.create_cylinder(wheel_x, 8, wheel_z, 20, 14, 18, MATERIALS["metal"], axis="z", yaw_deg=ang))
+
+            # Ролики по внешнему радиусу колеса
             diag = 1 if (mx * mz) >= 0 else -1
-            for r_i in range(6):
-                ra = 2.0 * math.pi * r_i / 6.0
-                rx = mx + math.cos(ra) * 23 * math.cos(math.radians(ang))
-                ry = 8 + math.sin(ra) * 23
-                rz = mz + math.cos(ra) * 23 * math.sin(math.radians(ang))
-                roller = MeshFactory.create_box(0, 0, 0, 9, 6, 7, MATERIALS["roller"], yaw_deg=ang)
+            num_rollers = 8
+            for r_i in range(num_rollers):
+                ra = 2.0 * math.pi * r_i / num_rollers
+                local_x = math.cos(ra) * 21.0
+                local_y = math.sin(ra) * 21.0
+
+                rx = wheel_x + local_x * math.cos(rad_a)
+                ry = 8.0 + local_y
+                rz = wheel_z + local_x * math.sin(rad_a)
+
+                roller = MeshFactory.create_box(0, 0, 0, 7, 5, 11, MATERIALS["roller"], yaw_deg=ang)
                 meshes.append(roller.transformed(rx, ry, rz, pitch_deg=45.0 * diag))
+
         return meshes
+
 
 class AuroraRenderer3D:
     def __init__(self):
-        self.light_dir = self._norm((0.45, -0.82, 0.35))
-        self.ambient = 0.28
+        # Свет направлен сверху-спереди со стороны камеры (-Z), чтобы модель была яркой
+        self.light_dir = self._norm((0.35, -0.75, -0.55))
+        self.ambient = 0.42
         self.fog_color = (22, 27, 36)
 
     @staticmethod
     def _norm(v):
-        l = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2) or 1.0
-        return (v[0] / l, v[1] / l, v[2] / l)
+        vx, vy, vz = v
+        l = math.sqrt(vx * vx + vy * vy + vz * vz) or 1.0
+        return (vx / l, vy / l, vz / l)
 
     def shade_pbr(self, normal, view_dir, material, distance=0.0):
         if not engine_cvars["r_pbr_lighting"]:
             return material.albedo
         nx, ny, nz = normal
         lx, ly, lz = self.light_dir
+        vx, vy, vz = view_dir
         ndotl = max(0.0, nx * lx + ny * ly + nz * lz)
-        hx, hy, hz = self._norm((lx + view_dir[0], ly + view_dir[1], lz + view_dir[2]))
+        hx, hy, hz = self._norm((lx + vx, ly + vy, lz + vz))
         ndoth = max(0.0, nx * hx + ny * hy + nz * hz)
         spec_strength = (1.0 - material.roughness * 0.85) * (0.35 + 0.65 * material.metallic)
         spec = (ndoth ** material.specular_power) * spec_strength * 180.0
-        diff = self.ambient + (1.0 - self.ambient) * ndotl * (1.0 - material.metallic * 0.35)
-        r = material.albedo[0] * diff + spec * (0.4 + 0.6 * material.metallic)
-        g = material.albedo[1] * diff + spec * (0.4 + 0.6 * material.metallic)
-        b = material.albedo[2] * diff + spec * (0.4 + 0.6 * material.metallic)
+        diff = self.ambient + (1.0 - self.ambient) * ndotl * (1.0 - material.metallic * 0.25)
+        ar, ag, ab = material.albedo
+        r = ar * diff + spec * (0.4 + 0.6 * material.metallic)
+        g = ag * diff + spec * (0.4 + 0.6 * material.metallic)
+        b = ab * diff + spec * (0.4 + 0.6 * material.metallic)
         if engine_cvars["r_fog"] and distance > 40.0:
             fog_f = 1.0 - math.exp(-((distance - 40.0) * engine_cvars["r_fog_density"]) ** 2)
             fog_f = max(0.0, min(0.88, fog_f))
-            r = r * (1.0 - fog_f) + self.fog_color[0] * fog_f
-            g = g * (1.0 - fog_f) + self.fog_color[1] * fog_f
-            b = b * (1.0 - fog_f) + self.fog_color[2] * fog_f
+            fr, fg, fb = self.fog_color
+            r = r * (1.0 - fog_f) + fr * fog_f
+            g = g * (1.0 - fog_f) + fg * fog_f
+            b = b * (1.0 - fog_f) + fb * fog_f
         return (int(max(0, min(255, r))), int(max(0, min(255, g))), int(max(0, min(255, b))))
 
     def render_showcase(self, surface, center_xy, meshes, rx, ry):
-        if engine_cvars["r_shadows"]:
-            sh_rect = pygame.Rect(0, 0, 260, 78)
-            sh_rect.center = (center_xy[0], center_xy[1] + 74)
-            sh_surf = pygame.Surface(sh_rect.size, pygame.SRCALPHA)
-            pygame.draw.ellipse(sh_surf, (8, 10, 15, 135), (0, 0, sh_rect.w, sh_rect.h))
-            surface.blit(sh_surf, sh_rect.topleft)
+        cx_scr, cy_scr = center_xy
         cos_x, sin_x = math.cos(rx), math.sin(rx)
         cos_y, sin_y = math.cos(ry), math.sin(ry)
+        cam_dist = 480.0
         render_polys = []
+
         for mesh in meshes:
             rot_v, proj_v = [], []
             for vx, vy, vz in mesh.vertices:
@@ -255,28 +317,47 @@ class AuroraRenderer3D:
                 y2 = vy * cos_x - z1 * sin_x
                 z2 = vy * sin_x + z1 * cos_x
                 rot_v.append((x1, y2, z2))
-                scale = 460.0 / (460.0 + z2)
-                proj_v.append((center_xy[0] + x1 * scale * 1.65, center_xy[1] + y2 * scale * 1.65))
+                scale = cam_dist / (cam_dist + z2)
+                proj_v.append((cx_scr + x1 * scale * 1.65, cy_scr + y2 * scale * 1.65))
+
             for f_idx in mesh.faces:
                 if len(f_idx) < 3:
                     continue
-                p0, p1, p2 = rot_v[f_idx[0]], rot_v[f_idx[1]], rot_v[f_idx[2]]
-                ux, uy, uz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
-                vx, vy, vz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+                i0, i1, i2 = f_idx[:3]
+                x0, y0, z0 = rot_v[i0]
+                x1, y1, z1 = rot_v[i1]
+                x2, y2, z2 = rot_v[i2]
+                ux, uy, uz = x1 - x0, y1 - y0, z1 - z0
+                vx, vy, vz = x2 - x0, y2 - y0, z2 - z0
                 nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
                 normal = self._norm((nx, ny, nz))
-                if normal[2] > 0.25:
+                nnx, nny, nnz = normal
+
+                face_pts = [rot_v[i] for i in f_idx]
+                n_pts = len(face_pts)
+                cx_f = sum(px for px, py, pz in face_pts) / n_pts
+                cy_f = sum(py for px, py, pz in face_pts) / n_pts
+                cz_f = sum(pz for px, py, pz in face_pts) / n_pts
+
+                to_cam = self._norm((-cx_f, -cy_f, -cam_dist - cz_f))
+                tx, ty, tz = to_cam
+
+                if (nnx * tx + nny * ty + nnz * tz) <= -0.02:
                     continue
-                avg_z = sum(rot_v[i][2] for i in f_idx) / len(f_idx)
-                col = self.shade_pbr(normal, (0.0, 0.0, -1.0), mesh.material, distance=0.0)
-                render_polys.append((avg_z, [proj_v[i] for i in f_idx], col))
-        render_polys.sort(key=lambda item: item[0], reverse=True)
+
+                dist_sq = cx_f * cx_f + cy_f * cy_f + (cz_f + cam_dist) ** 2
+                col = self.shade_pbr(normal, to_cam, mesh.material, distance=0.0)
+                render_polys.append((dist_sq, [proj_v[i] for i in f_idx], col))
+
+        render_polys.sort(reverse=True)
+
         for _, pts, col in render_polys:
             pygame.draw.polygon(surface, col, pts)
             if engine_cvars["r_antialiasing"]:
-                pygame.draw.aalines(surface, (18, 22, 28), True, pts)
+                pygame.draw.aalines(surface, (28, 34, 42), True, pts)
             else:
-                pygame.draw.polygon(surface, (18, 22, 28), pts, 1)
+                pygame.draw.polygon(surface, (28, 34, 42), pts, 1)
+
 
     def render_first_person_scene(self, surface, r_pos, r_ang_deg, field_objs, floor_mat_key):
         w, h = surface.get_size()
@@ -634,7 +715,7 @@ class DeveloperConsole:
         panel.fill((14, 18, 24, 235))
         pygame.draw.line(panel, (230, 126, 34), (0, 298), (SCR_W, 298), 2)
         surface.blit(panel, (0, 0))
-        header = self.font.render("MECANUM ENGINE // DEVELOPER CONSOLE", True, (230, 126, 34))
+        header = self.font.render("REM // DEVELOPER CONSOLE", True, (230, 126, 34))
         surface.blit(header, (14, 8))
         for idx, line in enumerate(self.logs):
             t = self.font.render(line, True, (215, 225, 235))
@@ -994,6 +1075,13 @@ while programm_run:
                 last_key_time = now
 
     if game_state == "MENU":
+        RPC.update(
+            details="В меню",
+            state="Выбирает режим",
+            large_image="logo", # Ваш загруженный ключ
+            large_text="Robot emulator MODIFICATED"
+        )
+        
         screen.fill((22, 27, 36))
         nav_w = 74
         pygame.draw.rect(screen, (15, 19, 26), (0, 0, nav_w, SCR_H))
@@ -1060,6 +1148,12 @@ while programm_run:
 
         # HOME
         if menu_tab == "HOME":
+            RPC.update(
+                details="На главной странице",
+                state="Собирается с мыслями",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             screen.blit(font_title.render("REM", True, (235, 240, 250)), (work_x, 22))
             screen.blit(font_card.render("ЛКМ — вращение | [=] — консоль | snap_slots вкл/выкл", True, (150, 165, 185)), (work_x, 56))
             view_area = pygame.Rect(work_x, 90, 580, 460)
@@ -1097,6 +1191,13 @@ while programm_run:
 
         # PLAY
         elif menu_tab == "PLAY":
+            RPC.update(
+                details="На полигоне",
+                state="Работает на полигоне",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
+
             screen.blit(font_title.render("ВЫБОР РОБОТА", True, (230, 235, 245)), (work_x, 20))
             card_w, card_h = 165, 235
             for i, r_cfg in enumerate(saved_robots[:5]):
@@ -1126,6 +1227,14 @@ while programm_run:
 
         # CFG_ROBOT
         elif menu_tab == "CFG_ROBOT":
+            RPC.update(
+                details="В редакторе робота",
+                state="Собирает робота",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
+            
+
             screen.blit(font_title.render("КОНСТРУКТОР РОБОТА // MECANUM", True, (230, 235, 245)), (work_x, 15))
             left_panel = pygame.Rect(work_x, 60, 210, 510)
             pygame.draw.rect(screen, (30, 37, 48), left_panel, border_radius=8)
@@ -1242,6 +1351,12 @@ while programm_run:
 
         # CFG_REMOTE
         elif menu_tab == "CFG_REMOTE":
+            RPC.update(
+                details="В редакторе пульта",
+                state="Собирает пульт",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             screen.blit(font_title.render("КОНСТРУКТОР ПУЛЬТА", True, (230, 235, 245)), (work_x, 15))
             l_rem = pygame.Rect(work_x, 60, 210, 510)
             pygame.draw.rect(screen, (30, 37, 48), l_rem, border_radius=8)
@@ -1328,6 +1443,12 @@ while programm_run:
 
         # CFG_FIELD
         elif menu_tab == "CFG_FIELD":
+            RPC.update(
+                details="В редакторе полигона",
+                state="Собирает полигон",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             screen.blit(font_title.render("КОНСТРУКТОР ПОЛЯ", True, (230, 235, 245)), (work_x, 15))
             l_fld = pygame.Rect(work_x, 60, 215, 510)
             pygame.draw.rect(screen, (30, 37, 48), l_fld, border_radius=8)
@@ -1416,6 +1537,12 @@ while programm_run:
 
         # MANAGER
         elif menu_tab == "MANAGER":
+            RPC.update(
+                details="В менеджере сборок",
+                state="Редактирует сборку",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             screen.blit(font_title.render("МЕНЕДЖЕР СБОРОК", True, (230, 235, 245)), (work_x, 18))
             cols = [
                 ("1. ПОЛЕ", saved_fields, "field"),
@@ -1454,6 +1581,12 @@ while programm_run:
 
         # SETTINGS
         elif menu_tab == "SETTINGS":
+            RPC.update(
+                details="В настройках",
+                state="Настраивает",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             screen.blit(font_title.render("НАСТРОЙКИ", True, (230, 235, 245)), (work_x, 20))
             toggles = [
                 ("snap_slots", "Магнитные слоты в конструкторе (прилипание моторов)"),
@@ -1479,6 +1612,12 @@ while programm_run:
 
         # GO
         if menu_tab in ("HOME", "PLAY", "MANAGER"):
+            RPC.update(
+                details="Выбирает полигон",
+                state="Выбирает место работы",
+                large_image="logo", # Ваш загруженный ключ
+                large_text="Robot emulator MODIFICATED"
+            )
             btn_go = pygame.Rect(SCR_W - 230, SCR_H - 85, 205, 62)
             pulse = int(math.sin(pygame.time.get_ticks() * 0.006) * 15)
             pygame.draw.rect(screen, (36, min(255, 175 + pulse), 78), btn_go, border_radius=6)
@@ -1501,6 +1640,12 @@ while programm_run:
             screen.blit(t_surf, t_surf.get_rect(center=t_bg.center))
 
     elif game_state == "LOADING":
+        RPC.update(
+            details="Загружается на полигон",
+            state="Loading",
+            large_image="logo", # Ваш загруженный ключ
+            large_text="Robot emulator MODIFICATED"
+        )
         screen.fill((18, 22, 29))
         elapsed = pygame.time.get_ticks() - load_start_ticks
         progress = min(1.0, elapsed / LOADING_DURATION_MS)
@@ -1528,6 +1673,12 @@ while programm_run:
             game_state = "GAME"
 
     elif game_state == "GAME":
+        RPC.update(
+            details="На полигоне",
+            state="Работает на полигоне",
+            large_image="logo", # Ваш загруженный ключ
+            large_text="Robot emulator MODIFICATED"
+        )
         cur_robot_cfg = saved_robots[active_robot_idx]
         cur_remote_cfg = saved_remotes[active_remote_idx]
         cur_field_cfg = saved_fields[active_field_idx]
@@ -1665,6 +1816,7 @@ while programm_run:
     dev_console.draw(screen, clock.get_fps(), telemetry)
     pygame.display.flip()
 
+RPC.close()
 pygame.quit()
 if SerialObj is not None and SerialObj.is_open:
     SerialObj.close()
