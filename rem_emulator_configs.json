@@ -1,0 +1,1511 @@
+{
+  "robots": [
+    {
+      "name": "REM Pro 4WD",
+      "shape": "rect",
+      "motors": [
+        {
+          "id": 1,
+          "x": 36,
+          "y": -44,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 36,
+          "y": 44,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 3,
+          "x": -36,
+          "y": -44,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 4,
+          "x": -36,
+          "y": 44,
+          "wheel": "omni",
+          "angle": 0
+        }
+      ],
+      "actuators": [
+        {
+          "id": 1,
+          "x": 66,
+          "y": 0,
+          "kind": "claw",
+          "name": "Захват A1"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "REM Компакт",
+      "shape": "square",
+      "motors": [
+        {
+          "id": 1,
+          "x": 30,
+          "y": -30,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 30,
+          "y": 30,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 3,
+          "x": -30,
+          "y": -30,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 4,
+          "x": -30,
+          "y": 30,
+          "wheel": "omni",
+          "angle": 0
+        }
+      ],
+      "actuators": [
+        {
+          "id": 1,
+          "x": 52,
+          "y": 0,
+          "kind": "claw",
+          "name": "Захват A1"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "REM Круглый",
+      "shape": "circle",
+      "motors": [
+        {
+          "id": 1,
+          "x": 40,
+          "y": -40,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 40,
+          "y": 40,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 3,
+          "x": -40,
+          "y": -40,
+          "wheel": "omni",
+          "angle": 0
+        },
+        {
+          "id": 4,
+          "x": -40,
+          "y": 40,
+          "wheel": "omni",
+          "angle": 0
+        }
+      ],
+      "actuators": [],
+      "fav": false
+    },
+    {
+      "name": "REM Новый #4",
+      "shape": "square",
+      "fav": false,
+      "motors": [
+        {
+          "id": 1,
+          "x": -36,
+          "y": -44,
+          "wheel": "standard",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 36,
+          "y": -44,
+          "wheel": "standard",
+          "angle": 0
+        },
+        {
+          "id": 3,
+          "x": 36,
+          "y": 44,
+          "wheel": "standard",
+          "angle": 0
+        },
+        {
+          "id": 4,
+          "x": -36,
+          "y": 44,
+          "wheel": "standard",
+          "angle": 0
+        }
+      ],
+      "actuators": []
+    },
+    {
+      "name": "REM Новый #5",
+      "shape": "circle",
+      "fav": false,
+      "motors": [
+        {
+          "id": 1,
+          "x": 0,
+          "y": -46,
+          "wheel": "standard",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 0,
+          "y": 46,
+          "wheel": "standard",
+          "angle": 0
+        }
+      ],
+      "actuators": []
+    },
+    {
+      "name": "REM Новый #6",
+      "shape": "rect",
+      "fav": false,
+      "motors": [
+        {
+          "id": 1,
+          "x": -36,
+          "y": -44,
+          "wheel": "mecanum",
+          "angle": 0
+        },
+        {
+          "id": 2,
+          "x": 36,
+          "y": -44,
+          "wheel": "mecanum",
+          "angle": 0
+        },
+        {
+          "id": 3,
+          "x": -36,
+          "y": 44,
+          "wheel": "mecanum",
+          "angle": 0
+        },
+        {
+          "id": 4,
+          "x": 36,
+          "y": 44,
+          "wheel": "mecanum",
+          "angle": 0
+        }
+      ],
+      "actuators": []
+    }
+  ],
+  "remotes": [
+    {
+      "name": "Стандарт REM + Захват",
+      "buttons": [
+        {
+          "x": 68,
+          "y": 38,
+          "key": "w",
+          "label": "W",
+          "target": "motor",
+          "motor_id": 0,
+          "dir": 1
+        },
+        {
+          "x": 68,
+          "y": 112,
+          "key": "s",
+          "label": "S",
+          "target": "motor",
+          "motor_id": 0,
+          "dir": -1
+        },
+        {
+          "x": 24,
+          "y": 75,
+          "key": "a",
+          "label": "A",
+          "target": "motor",
+          "motor_id": 1,
+          "dir": -1
+        },
+        {
+          "x": 112,
+          "y": 75,
+          "key": "d",
+          "label": "D",
+          "target": "motor",
+          "motor_id": 2,
+          "dir": -1
+        },
+        {
+          "x": 176,
+          "y": 38,
+          "key": "q",
+          "label": "Q",
+          "target": "motor",
+          "motor_id": 3,
+          "dir": 1
+        },
+        {
+          "x": 228,
+          "y": 38,
+          "key": "e",
+          "label": "E",
+          "target": "motor",
+          "motor_id": 4,
+          "dir": 1
+        },
+        {
+          "x": 176,
+          "y": 112,
+          "key": "g",
+          "label": "G+",
+          "target": "actuator",
+          "motor_id": 1,
+          "dir": 1
+        },
+        {
+          "x": 228,
+          "y": 112,
+          "key": "h",
+          "label": "G-",
+          "target": "actuator",
+          "motor_id": 1,
+          "dir": -1
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "Пульт #2",
+      "fav": false,
+      "buttons": [
+        {
+          "x": 42,
+          "y": 40,
+          "key": "1",
+          "label": "1",
+          "target": "motor",
+          "motor_id": 1,
+          "dir": 1
+        },
+        {
+          "x": 42,
+          "y": 90,
+          "key": "q",
+          "label": "Q",
+          "target": "motor",
+          "motor_id": 1,
+          "dir": -1
+        },
+        {
+          "x": 96,
+          "y": 40,
+          "key": "2",
+          "label": "2",
+          "target": "motor",
+          "motor_id": 2,
+          "dir": 1
+        },
+        {
+          "x": 96,
+          "y": 90,
+          "key": "w",
+          "label": "W",
+          "target": "motor",
+          "motor_id": 2,
+          "dir": -1
+        },
+        {
+          "x": 150,
+          "y": 40,
+          "key": "3",
+          "label": "3",
+          "target": "motor",
+          "motor_id": 3,
+          "dir": 1
+        },
+        {
+          "x": 150,
+          "y": 90,
+          "key": "e",
+          "label": "E",
+          "target": "motor",
+          "motor_id": 3,
+          "dir": -1
+        },
+        {
+          "x": 204,
+          "y": 40,
+          "key": "4",
+          "label": "4",
+          "target": "motor",
+          "motor_id": 4,
+          "dir": 1
+        },
+        {
+          "x": 204,
+          "y": 90,
+          "key": "r",
+          "label": "R",
+          "target": "motor",
+          "motor_id": 4,
+          "dir": -1
+        }
+      ]
+    },
+    {
+      "name": "Пульт #3",
+      "fav": false,
+      "buttons": [
+        {
+          "x": 42,
+          "y": 40,
+          "key": "1",
+          "label": "1",
+          "target": "motor",
+          "motor_id": 1,
+          "dir": 1
+        },
+        {
+          "x": 42,
+          "y": 90,
+          "key": "q",
+          "label": "Q",
+          "target": "motor",
+          "motor_id": 1,
+          "dir": -1
+        },
+        {
+          "x": 96,
+          "y": 40,
+          "key": "2",
+          "label": "2",
+          "target": "motor",
+          "motor_id": 2,
+          "dir": 1
+        },
+        {
+          "x": 96,
+          "y": 90,
+          "key": "w",
+          "label": "W",
+          "target": "motor",
+          "motor_id": 2,
+          "dir": -1
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "name": "01. Металлический ангар",
+      "floor_mat": "metal",
+      "objects": [],
+      "fav": false
+    },
+    {
+      "name": "02. Кирпичный полигон",
+      "floor_mat": "sand",
+      "objects": [
+        {
+          "x": 240,
+          "y": 150,
+          "w": 44,
+          "h": 340,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 960,
+          "y": 180,
+          "w": 44,
+          "h": 340,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 540,
+          "y": 290,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "steel"
+        },
+        {
+          "x": 640,
+          "y": 350,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "metal"
+        },
+        {
+          "x": 1060,
+          "y": 280,
+          "w": 110,
+          "h": 110,
+          "type": "zone",
+          "mat": "zone"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "03. Слалом-арена REM",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 320,
+          "y": 140,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 320,
+          "y": 340,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 320,
+          "y": 540,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 620,
+          "y": 230,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 620,
+          "y": 430,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 920,
+          "y": 140,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 920,
+          "y": 340,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 920,
+          "y": 540,
+          "w": 48,
+          "h": 48,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "04. Лабиринт инженера",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 220,
+          "y": 0,
+          "w": 36,
+          "h": 470,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 450,
+          "y": 230,
+          "w": 36,
+          "h": 490,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 680,
+          "y": 0,
+          "w": 36,
+          "h": 470,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 910,
+          "y": 230,
+          "w": 36,
+          "h": 490,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "05. Склад грузов (Захват)",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 260,
+          "y": 160,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 260,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 260,
+          "y": 480,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 620,
+          "y": 140,
+          "w": 36,
+          "h": 440,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 980,
+          "y": 140,
+          "w": 140,
+          "h": 140,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 980,
+          "y": 420,
+          "w": 140,
+          "h": 140,
+          "type": "zone",
+          "mat": "zone"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "06. Узкий мост",
+      "floor_mat": "sand",
+      "objects": [
+        {
+          "x": 380,
+          "y": 0,
+          "w": 520,
+          "h": 240,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 380,
+          "y": 480,
+          "w": 520,
+          "h": 240,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 615,
+          "y": 340,
+          "w": 42,
+          "h": 42,
+          "type": "box",
+          "mat": "metal"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "07. Баскетбол REM",
+      "floor_mat": "brick",
+      "objects": [
+        {
+          "x": 80,
+          "y": 280,
+          "w": 120,
+          "h": 160,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 1080,
+          "y": 280,
+          "w": 120,
+          "h": 160,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 618,
+          "y": 240,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 618,
+          "y": 340,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 618,
+          "y": 440,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "08. Центральная крепость",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 460,
+          "y": 210,
+          "w": 360,
+          "h": 32,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 460,
+          "y": 478,
+          "w": 360,
+          "h": 32,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 460,
+          "y": 210,
+          "w": 32,
+          "h": 110,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 788,
+          "y": 390,
+          "w": 32,
+          "h": 120,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 615,
+          "y": 335,
+          "w": 50,
+          "h": 50,
+          "type": "box",
+          "mat": "brass"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "09. Спиральный трек",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 180,
+          "y": 140,
+          "w": 920,
+          "h": 30,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 180,
+          "y": 140,
+          "w": 30,
+          "h": 440,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 180,
+          "y": 550,
+          "w": 760,
+          "h": 30,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 910,
+          "y": 280,
+          "w": 30,
+          "h": 300,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 360,
+          "y": 280,
+          "w": 580,
+          "h": 30,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "10. Полоса препятствий",
+      "floor_mat": "sand",
+      "objects": [
+        {
+          "x": 260,
+          "y": 0,
+          "w": 34,
+          "h": 320,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 480,
+          "y": 400,
+          "w": 34,
+          "h": 320,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 700,
+          "y": 0,
+          "w": 34,
+          "h": 320,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 920,
+          "y": 400,
+          "w": 34,
+          "h": 320,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "11. Двойной тоннель",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 300,
+          "y": 165,
+          "w": 680,
+          "h": 36,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 300,
+          "y": 342,
+          "w": 680,
+          "h": 36,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 300,
+          "y": 519,
+          "w": 680,
+          "h": 36,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "12. Шахматный полигон",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 250,
+          "y": 160,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 480,
+          "y": 160,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 710,
+          "y": 160,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 940,
+          "y": 160,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 250,
+          "y": 480,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 480,
+          "y": 480,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 710,
+          "y": 480,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 940,
+          "y": 480,
+          "w": 64,
+          "h": 64,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "13. Т-перекрёсток",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 520,
+          "h": 270,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 760,
+          "y": 0,
+          "w": 520,
+          "h": 270,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 0,
+          "y": 460,
+          "w": 1280,
+          "h": 260,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "14. Песчаные дюны",
+      "floor_mat": "sand",
+      "objects": [
+        {
+          "x": 220,
+          "y": 210,
+          "w": 140,
+          "h": 45,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 560,
+          "y": 140,
+          "w": 160,
+          "h": 45,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 880,
+          "y": 260,
+          "w": 140,
+          "h": 45,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 420,
+          "y": 480,
+          "w": 180,
+          "h": 45,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 760,
+          "y": 520,
+          "w": 160,
+          "h": 45,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "15. Кирпичный форт",
+      "floor_mat": "brick",
+      "objects": [
+        {
+          "x": 240,
+          "y": 150,
+          "w": 240,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 800,
+          "y": 150,
+          "w": 240,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 240,
+          "y": 536,
+          "w": 240,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 800,
+          "y": 536,
+          "w": 240,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 600,
+          "y": 320,
+          "w": 80,
+          "h": 80,
+          "type": "box",
+          "mat": "metal"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "16. Стальной док",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 160,
+          "y": 120,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 160,
+          "y": 240,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 160,
+          "y": 360,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 160,
+          "y": 480,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 520,
+          "y": 180,
+          "w": 40,
+          "h": 360,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 820,
+          "y": 180,
+          "w": 40,
+          "h": 360,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 1040,
+          "y": 240,
+          "w": 150,
+          "h": 240,
+          "type": "zone",
+          "mat": "zone"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "17. Сортировочный цех",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 400,
+          "y": 120,
+          "w": 36,
+          "h": 200,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 400,
+          "y": 400,
+          "w": 36,
+          "h": 200,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 840,
+          "y": 120,
+          "w": 36,
+          "h": 200,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 840,
+          "y": 400,
+          "w": 36,
+          "h": 200,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 618,
+          "y": 220,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 618,
+          "y": 450,
+          "w": 44,
+          "h": 44,
+          "type": "box",
+          "mat": "brass"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "18. Арена REM 1v1",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 340,
+          "y": 240,
+          "w": 42,
+          "h": 240,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 898,
+          "y": 240,
+          "w": 42,
+          "h": 240,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 560,
+          "y": 140,
+          "w": 160,
+          "h": 36,
+          "type": "wall",
+          "mat": "metal"
+        },
+        {
+          "x": 560,
+          "y": 544,
+          "w": 160,
+          "h": 36,
+          "type": "wall",
+          "mat": "metal"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "19. Кольцевая трасса",
+      "floor_mat": "metal",
+      "objects": [
+        {
+          "x": 330,
+          "y": 210,
+          "w": 620,
+          "h": 300,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "20. Бункер обороны",
+      "floor_mat": "brick",
+      "objects": [
+        {
+          "x": 280,
+          "y": 180,
+          "w": 34,
+          "h": 360,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 280,
+          "y": 180,
+          "w": 260,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 280,
+          "y": 506,
+          "w": 260,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 740,
+          "y": 180,
+          "w": 260,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 966,
+          "y": 180,
+          "w": 34,
+          "h": 360,
+          "type": "wall",
+          "mat": "steel"
+        },
+        {
+          "x": 740,
+          "y": 506,
+          "w": 260,
+          "h": 34,
+          "type": "wall",
+          "mat": "steel"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "21. Зигзаг дрифт",
+      "floor_mat": "sand",
+      "objects": [
+        {
+          "x": 200,
+          "y": 160,
+          "w": 340,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 460,
+          "y": 340,
+          "w": 340,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 740,
+          "y": 520,
+          "w": 340,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "22. Финальный кубок REM",
+      "floor_mat": "steel",
+      "objects": [
+        {
+          "x": 220,
+          "y": 140,
+          "w": 36,
+          "h": 180,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 220,
+          "y": 400,
+          "w": 36,
+          "h": 180,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 1024,
+          "y": 140,
+          "w": 36,
+          "h": 180,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 1024,
+          "y": 400,
+          "w": 36,
+          "h": 180,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 500,
+          "y": 240,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 734,
+          "y": 240,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 500,
+          "y": 434,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 734,
+          "y": 434,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 585,
+          "y": 305,
+          "w": 110,
+          "h": 110,
+          "type": "zone",
+          "mat": "zone"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "23. Кастомное поле",
+      "floor_mat": "brick",
+      "objects": [
+        {
+          "x": 190,
+          "y": 170,
+          "w": 120,
+          "h": 120,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 630,
+          "y": 370,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 980,
+          "y": 280,
+          "w": 120,
+          "h": 120,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 320,
+          "y": 450,
+          "w": 110,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 370,
+          "y": 160,
+          "w": 110,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    },
+    {
+      "name": "24. Кастомное поле",
+      "floor_mat": "brick",
+      "objects": [
+        {
+          "x": 190,
+          "y": 170,
+          "w": 120,
+          "h": 120,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 630,
+          "y": 370,
+          "w": 46,
+          "h": 46,
+          "type": "box",
+          "mat": "brass"
+        },
+        {
+          "x": 980,
+          "y": 280,
+          "w": 120,
+          "h": 120,
+          "type": "zone",
+          "mat": "zone"
+        },
+        {
+          "x": 320,
+          "y": 450,
+          "w": 110,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        },
+        {
+          "x": 370,
+          "y": 160,
+          "w": 110,
+          "h": 34,
+          "type": "wall",
+          "mat": "brick"
+        }
+      ],
+      "fav": false
+    }
+  ]
+}

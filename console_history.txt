@@ -1,0 +1,7 @@
+cl_showfps 0
+playdemo demo
+help
+clear
+cl_showfps 0
+help
+export
