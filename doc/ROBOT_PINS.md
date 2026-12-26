@@ -17,34 +17,69 @@
 ### Расположение моторов и узлов
 Ниже приведена схема расположения колёс/моторов относительно передней панели (вид сверху):
 
-```mermaid
-flowchart TB
-    Front["🔼 ПЕРЕДНЯЯ ПАНЕЛЬ<br/>Возвышение • ZOV • Клеммы • Экстренная кнопка 🛑"]
+## Схема электрическая принципиальная (Э3) — Подключение HC-12 к Arduino Nano
 
-    subgraph Platform ["ПЛАТФОРМА РОБОТА (вид сверху)"]
+```mermaid
+flowchart LR
+    subgraph DD1 ["DD1 — Arduino Nano"]
         direction TB
-        subgraph FrontAxle ["Передняя часть"]
-            direction LR
-            M1(("⚙️ Мотор 1<br/>D2 / D3")) ~~~ M2(("⚙️ Мотор 2<br/>D4 / D5"))
-        end
-        subgraph BackAxle ["Задняя часть"]
-            direction LR
-            M3(("⚙️ Мотор 3<br/>D6 / D7")) ~~~ M4(("⚙️ Мотор 4<br/>D8 / D9"))
-        end
-        FrontAxle ~~~ BackAxle
+        N_5V["5V"]
+        N_GND["GND"]
+        N_D11["D11 (TX)"]
+        N_D10["D10 (RX)"]
     end
 
-    Front --- Platform
+    subgraph BB ["Макетная плата (Breadboard)"]
+        direction TB
+        C1["C1 (47 мкФ)<br/>Фильтр по питанию"]
+    end
 
-    style Front fill:#1f6feb,stroke:#58a6ff,color:#fff
-    style Platform fill:#161b22,stroke:#30363d,color:#c9d1d9
-    style FrontAxle fill:none,stroke:none
-    style BackAxle fill:none,stroke:none
-    style M1 fill:#238636,stroke:#3fb950,color:#fff
-    style M2 fill:#238636,stroke:#3fb950,color:#fff
-    style M3 fill:#238636,stroke:#3fb950,color:#fff
-    style M4 fill:#238636,stroke:#3fb950,color:#fff
+    subgraph A1 ["A1 — Радиомодуль HC-12 (433 МГц)"]
+        direction TB
+        H_VCC["VCC"]
+        H_GND["GND"]
+        H_RXD["RXD"]
+        H_TXD["TXD"]
+        H_SET["SET"]
+        H_ANT["ANT"]
+    end
+
+    W1(["W1 — Антенна 433 МГц"])
+    NC(["NC — Не подключён<br/>(Режим передачи)"])
+
+    %% Цепи питания и сигналов
+    N_5V -- "+5V" --- H_VCC
+    N_GND -- "GND" --- H_GND
+    N_5V -. "+" .- C1
+    N_GND -. "-" .- C1
+
+    N_D11 -- "UART TX → RX" --> H_RXD
+    N_D10 <-- "UART RX ← TX" -- H_TXD
+
+    H_SET --- NC
+    H_ANT === W1
+
+    %% Оформление в строгом инженерном стиле (ГОСТ)
+    style DD1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+    style A1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+    style BB fill:#f8f9fa,stroke:#000000,stroke-dasharray: 5 5,color:#000000
+    style C1 fill:#ffffff,stroke:#000000,stroke-width:1px,color:#000000
+    style W1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+    style NC fill:#ffffff,stroke:#666666,stroke-dasharray: 3 3,color:#666666
 ```
+
+### Перечень элементов и таблица соединений (на макетной плате)
+
+| Поз. обозн. | Наименование | Контакт (Откуда) | Контакт (Куда) | Примечание по ГОСТ / монтажу |
+| :--- | :--- | :--- | :--- | :--- |
+| **DD1** | Плата Arduino Nano | `5V` | `A1: VCC` | Питание модуля (+5 В) |
+| **DD1** | Плата Arduino Nano | `GND` | `A1: GND` | Общий провод (земля) |
+| **DD1** | Плата Arduino Nano | `D11` | `A1: RXD` | Передача данных (SoftwareSerial TX) |
+| **DD1** | Плата Arduino Nano | `D10` | `A1: TXD` | Приём данных (SoftwareSerial RX) |
+| **A1** | Радиомодуль HC-12 | `SET` | *Не подключён* | Высокий уровень (штатный режим работы) |
+| **A1** | Радиомодуль HC-12 | `ANT` | `W1` | Пружинная или внешняя антенна 433 МГц |
+| **C1** | Конденсатор 47 мкФ | `+` на шину `5V` | `-` на шину `GND` | Устанавливается в рельсы макетки рядом с `A1` |
+
 
 ### Таблица подключения моторов к контроллеру
 
