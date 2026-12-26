@@ -19,54 +19,8 @@
 
 ## Схема электрическая принципиальная (Э3) — Подключение HC-12 к Arduino Nano
 
-```mermaid
-flowchart LR
-    subgraph DD1 ["DD1 — Arduino Nano"]
-        direction TB
-        N_5V["5V"]
-        N_GND["GND"]
-        N_D11["D11 (TX)"]
-        N_D10["D10 (RX)"]
-    end
+![Принципиальная схема подключения HC-12 к Arduino Nano](./doc/hc12-gost.svg)
 
-    subgraph BB ["Макетная плата (Breadboard)"]
-        direction TB
-        C1["C1 (47 мкФ)<br/>Фильтр по питанию"]
-    end
-
-    subgraph A1 ["A1 — Радиомодуль HC-12 (433 МГц)"]
-        direction TB
-        H_VCC["VCC"]
-        H_GND["GND"]
-        H_RXD["RXD"]
-        H_TXD["TXD"]
-        H_SET["SET"]
-        H_ANT["ANT"]
-    end
-
-    W1(["W1 — Антенна 433 МГц"])
-    NC(["NC — Не подключён<br/>(Режим передачи)"])
-
-    %% Цепи питания и сигналов
-    N_5V -- "+5V" --- H_VCC
-    N_GND -- "GND" --- H_GND
-    N_5V -. "+" .- C1
-    N_GND -. "-" .- C1
-
-    N_D11 -- "UART TX → RX" --> H_RXD
-    N_D10 <-- "UART RX ← TX" -- H_TXD
-
-    H_SET --- NC
-    H_ANT === W1
-
-    %% Оформление в строгом инженерном стиле (ГОСТ)
-    style DD1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
-    style A1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
-    style BB fill:#f8f9fa,stroke:#000000,stroke-dasharray: 5 5,color:#000000
-    style C1 fill:#ffffff,stroke:#000000,stroke-width:1px,color:#000000
-    style W1 fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
-    style NC fill:#ffffff,stroke:#666666,stroke-dasharray: 3 3,color:#666666
-```
 
 ### Перечень элементов и таблица соединений (на макетной плате)
 
